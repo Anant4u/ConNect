@@ -1,0 +1,71 @@
+package com.connect.dao;
+
+import com.connect.database.DBconnection;
+import com.connect.model.User;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+public class UserDAO {
+
+    public boolean registerUser(User user) {
+
+        boolean status = false;
+
+        String query = "INSERT INTO users(name,email,password) VALUES(?,?,?)";
+
+        try {
+
+            Connection connection = DBconnection.getConnection();
+
+            PreparedStatement ps = connection.prepareStatement(query);
+
+            ps.setString(1, user.getName());
+            ps.setString(2, user.getEmail());
+            ps.setString(3, user.getPassword());
+
+            int result = ps.executeUpdate();
+
+            if(result > 0) {
+                status = true;
+            }
+
+            ps.close();
+            connection.close();
+
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
+
+        return status;
+    }
+    public boolean checkEmailExists(String email) {
+
+        boolean exists = false;
+
+        String query = "SELECT email FROM users WHERE email=?";
+
+        try {
+
+            Connection connection = DBconnection.getConnection();
+
+            PreparedStatement ps = connection.prepareStatement(query);
+
+            ps.setString(1, email);
+
+            var resultSet = ps.executeQuery();
+
+            if(resultSet.next()) {
+                exists = true;
+            }
+
+            ps.close();
+            connection.close();
+
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
+
+        return exists;
+    }
+}
