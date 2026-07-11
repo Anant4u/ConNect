@@ -2,15 +2,15 @@ package com.connect.dao;
 
 import com.connect.database.DBconnection;
 import com.connect.model.User;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.Statement;
 
 public class UserDAO {
 
-    public boolean registerUser(User user) {
+    public int registerUser(User user) {
 
-        boolean status = false;
+        int userId = -1;
 
         String query = "INSERT INTO users(name,email,password) VALUES(?,?,?)";
 
@@ -18,26 +18,44 @@ public class UserDAO {
 
             Connection connection = DBconnection.getConnection();
 
-            PreparedStatement ps = connection.prepareStatement(query);
+            PreparedStatement ps = connection.prepareStatement(
+                    query,
+                    Statement.RETURN_GENERATED_KEYS
+            );
+
 
             ps.setString(1, user.getName());
             ps.setString(2, user.getEmail());
             ps.setString(3, user.getPassword());
 
+
             int result = ps.executeUpdate();
 
+
             if(result > 0) {
-                status = true;
+
+                var generatedKeys = ps.getGeneratedKeys();
+
+                if(generatedKeys.next()) {
+
+                    userId = generatedKeys.getInt(1);
+
+                }
             }
+
 
             ps.close();
             connection.close();
 
+
         } catch(Exception e) {
+
             e.printStackTrace();
+
         }
 
-        return status;
+
+        return userId;
     }
     public boolean checkEmailExists(String email)
     {

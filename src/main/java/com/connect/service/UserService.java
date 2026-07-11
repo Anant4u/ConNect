@@ -3,19 +3,23 @@ package com.connect.service;
 import com.connect.dao.UserDAO;
 import com.connect.model.User;
 import com.connect.util.PasswordUtil;
+import com.connect.dao.StudentDAO;
+import com.connect.model.Student;
 
 public class UserService
     {
 
-    private UserDAO userDAO;
+        private UserDAO userDAO;
+        private StudentDAO studentDAO;
 
-    public UserService()
-    {
-        userDAO = new UserDAO();
-    }
+        public UserService()
+        {
+            userDAO = new UserDAO();
+            studentDAO = new StudentDAO();
+        }
 
 
-    public boolean register(User user)
+        public boolean register(User user, Student student)
     {
 
         if(user.getEmail() == null || user.getEmail().isEmpty())
@@ -34,42 +38,49 @@ public class UserService
 
         String hashedPassword = PasswordUtil.hashPassword(user.getPassword());
         user.setPassword(hashedPassword);
-        return userDAO.registerUser(user);
-    }
-    public boolean login(String email, String password)
-    {
+        int userId = userDAO.registerUser(user);
 
-        User user = userDAO.getUserByEmail(email);
-
-        if(user == null)
+        if(userId == -1)
         {
-
-            System.out.println("User not found!");
-
             return false;
         }
 
 
-        boolean passwordMatch = PasswordUtil.checkPassword(
-                password,
-                user.getPassword()
-        );
+        student.setUserId(userId);
 
-
-        if(passwordMatch)
-        {
-
-            System.out.println("Login Successful!");
-
-            return true;
-        }
-        else
-        {
-
-            System.out.println("Invalid Password!");
-
-            return false;
-        }
+        return studentDAO.registerStudent(student);
     }
+
+
+        public User login(String email, String password)
+        {
+
+            User user = userDAO.getUserByEmail(email);
+
+            if(user == null)
+            {
+                System.out.println("User not found!");
+                return null;
+            }
+
+
+            boolean passwordMatch = PasswordUtil.checkPassword(
+                    password,
+                    user.getPassword()
+            );
+
+
+            if(passwordMatch)
+            {
+                System.out.println("Login Successful!");
+                return user;
+            }
+            else
+            {
+                System.out.println("Invalid Password!");
+                return null;
+            }
+        }
 }
+
 
