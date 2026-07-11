@@ -3,6 +3,7 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 .kotlin
+
 # IntelliJ IDEA
 .idea/
 *.iml
@@ -35,4 +36,8 @@ bin/
 ### Mac OS ###
 .DS_Store
 
+# Maven build files
+target/
+
+# Application secrets
 config.properties

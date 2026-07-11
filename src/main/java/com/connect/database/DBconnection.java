@@ -1,23 +1,32 @@
 package com.connect.database;
-
-import java.io.FileInputStream;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.util.Properties;
 
-public class DBconnection {
+public class DBconnection
+{
 
-    public static Connection getConnection() {
+    public static Connection getConnection()
+    {
 
         Connection connection = null;
 
-        try {
+        try
+        {
 
             Properties properties = new Properties();
 
-            FileInputStream file = new FileInputStream("config.properties");
+            InputStream input = DBconnection.class
+                    .getClassLoader()
+                    .getResourceAsStream("config.properties");
 
-            properties.load(file);
+            if (input == null)
+            {
+                throw new RuntimeException("config.properties not found");
+            }
+
+            properties.load(input);
 
 
             String url = properties.getProperty("db.url");
@@ -29,12 +38,13 @@ public class DBconnection {
 
             System.out.println("Database Connected Successfully!");
 
-        } catch(Exception e) {
+        }
+        catch(Exception e)
+        {
 
             e.printStackTrace();
 
         }
-
         return connection;
     }
 }
