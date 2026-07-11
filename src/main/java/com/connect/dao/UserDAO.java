@@ -39,7 +39,8 @@ public class UserDAO {
 
         return status;
     }
-    public boolean checkEmailExists(String email) {
+    public boolean checkEmailExists(String email)
+    {
 
         boolean exists = false;
 
@@ -68,4 +69,41 @@ public class UserDAO {
 
         return exists;
     }
+    public User getUserByEmail(String email) {
+
+        User user = null;
+
+        String query = "SELECT * FROM users WHERE email=?";
+
+        try {
+
+            Connection connection = DBconnection.getConnection();
+
+            PreparedStatement ps = connection.prepareStatement(query);
+
+            ps.setString(1, email);
+
+            var resultSet = ps.executeQuery();
+
+            if(resultSet.next()) {
+
+                user = new User();
+
+                user.setUserId(resultSet.getInt("user_id"));
+                user.setName(resultSet.getString("name"));
+                user.setEmail(resultSet.getString("email"));
+                user.setPassword(resultSet.getString("password"));
+
+            }
+
+            ps.close();
+            connection.close();
+
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
+
+        return user;
+    }
 }
+

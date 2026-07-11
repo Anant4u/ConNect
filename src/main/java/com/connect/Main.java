@@ -1,19 +1,24 @@
 package com.connect;
 
-import com.connect.database.DBconnection;
-
-import java.sql.Connection;
+import com.connect.service.UserService;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Connection connection = DBconnection.getConnection();
+        UserService userService = new UserService();
 
-        if(connection != null){
-            System.out.println("Database Connected Successfully!");
-        } else {
-            System.out.println("Database Connection Failed!");
+        boolean result = userService.login(
+                "test@gmail.com",
+                "wrong123"
+        );
+
+
+        if(result) {
+            System.out.println("Access Granted");
+        }
+        else {
+            System.out.println("Access Denied");
         }
     }
 }
