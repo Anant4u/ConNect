@@ -5,19 +5,11 @@ import org.mindrot.jbcrypt.BCrypt;
 public class PasswordUtil
 {
 
-    // Convert normal password into encrypted hash
-    public static String hashPassword(String password)
-    {
-
-        return BCrypt.hashpw(password, BCrypt.gensalt());
+    public static String hash(String password) {
+        return BCrypt.hashpw(password, BCrypt.gensalt(12));
     }
 
-
-    // Verify entered password with stored hash
-    public static boolean checkPassword(String password, String hashedPassword)
-    {
-
-        return BCrypt.checkpw(password, hashedPassword);
+    public static boolean verify(String password, String hash) {
+        return BCrypt.checkpw(password, hash);
     }
-
 }

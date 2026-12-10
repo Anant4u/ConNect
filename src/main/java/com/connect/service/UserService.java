@@ -1,5 +1,6 @@
 package com.connect.service;
 
+import org.mindrot.jbcrypt.BCrypt;
 import com.connect.dao.UserDAO;
 import com.connect.model.User;
 import com.connect.util.PasswordUtil;
@@ -36,8 +37,7 @@ public class UserService
             return false;
         }
 
-        String hashedPassword = PasswordUtil.hashPassword(user.getPassword());
-        user.setPassword(hashedPassword);
+        user.setPassword(PasswordUtil.hash(user.getPassword()));
         int userId = userDAO.registerUser(user);
 
         if(userId == -1)
@@ -63,12 +63,10 @@ public class UserService
                 return null;
             }
 
-
-            boolean passwordMatch = PasswordUtil.checkPassword(
+            boolean passwordMatch = PasswordUtil.verify(
                     password,
                     user.getPassword()
             );
-
 
             if(passwordMatch)
             {

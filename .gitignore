@@ -9,7 +9,6 @@ out/
 *.iml
 
 # Compiled files
-out/
 *.class
 ### Eclipse ###
 .apt_generated

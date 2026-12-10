@@ -4,7 +4,6 @@ import com.connect.model.User;
 import com.connect.service.UserService;
 import com.connect.model.Student;
 import com.connect.service.StudentService;
-
 import java.util.Scanner;
 
 public class Main
