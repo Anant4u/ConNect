@@ -25,8 +25,11 @@ Java 21, MySQL, JDBC, Maven, jBCrypt, Git
 3. Run `Main.java`.
 
 ## Database Schema
+
+```
 users(user_id PK, name, email, password, created_at)
 student(student_id PK, user_id FK -> users, phone, cgpa, branch, passing_year, resume_url, created_at)
+```
 
 ## Future Improvements
 Spring Boot REST API, JWT authentication, input validation, unit tests with JUnit.
